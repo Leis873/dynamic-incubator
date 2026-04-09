@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "dynamic-incubator",
+    "dev": "dynamic-incubator-dev"
+  },
+  "targets": {},
+  "etags": {}
+}
