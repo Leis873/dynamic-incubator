@@ -7,7 +7,11 @@ export const environment = {
   mockDB: false,
   firebase: {
     apiKey: import.meta.env.NG_APP_FIREBASE_DEV_API_KEY,
-    // REPLACE WITH CONFIG
+    authDomain: "dynamic-incubator-dev.firebaseapp.com",
+    projectId: "dynamic-incubator-dev",
+    storageBucket: "dynamic-incubator-dev.firebasestorage.app",
+    messagingSenderId: "866795892275",
+    appId: "1:866795892275:web:05706ffc4fa56abf41fd46"
   },
 };
 
