@@ -1,0 +1,51 @@
+<section class="step-form-container" @fadeIn>
+  <header>
+    <h2>Reflecting on your UCSC experience</h2>
+    <p class="description">Please indicate your level of agreement with the following statements.</p>
+  </header>
+
+  <div class="likert-matrix">
+    <div class="matrix-header">
+      <div class="header-empty"></div>
+      @for (opt of options; track opt.value) {
+        <div class="header-label">{{ opt.label }}</div>
+      }
+    </div>
+
+    <!-- Question 1 -->
+    <div class="matrix-row">
+      <div class="row-label">Enhancement of Academic Support Services</div>
+      @for (opt of options; track opt.value) {
+        <label class="radio-cell">
+          <input type="radio" name="academicSupport" [value]="opt.value" 
+                 [ngModel]="academicSupport()" (ngModelChange)="academicSupport.set($event); onInputChanged()">
+          <span class="custom-radio"></span>
+        </label>
+      }
+    </div>
+
+    <!-- Question 2 -->
+    <div class="matrix-row">
+      <div class="row-label">Flexibility in Major Requirements</div>
+      @for (opt of options; track opt.value) {
+        <label class="radio-cell">
+          <input type="radio" name="majorFlex" [value]="opt.value" 
+                 [ngModel]="majorFlexibility()" (ngModelChange)="majorFlexibility.set($event); onInputChanged()">
+          <span class="custom-radio"></span>
+        </label>
+      }
+    </div>
+
+    <!-- Question 3 -->
+    <div class="matrix-row">
+      <div class="row-label">Integration of Industry Professionals in Education</div>
+      @for (opt of options; track opt.value) {
+        <label class="radio-cell">
+          <input type="radio" name="industryInt" [value]="opt.value" 
+                 [ngModel]="industryIntegration()" (ngModelChange)="industryIntegration.set($event); onInputChanged()">
+          <span class="custom-radio"></span>
+        </label>
+      }
+    </div>
+  </div>
+</section>

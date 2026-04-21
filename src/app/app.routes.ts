@@ -26,6 +26,8 @@ export const routes: Routes = [
   // Main Routes
   { path: 'home', loadComponent: () => import('./main/home/home.component')
     .then((mod) => mod.HomeComponent), canActivate: [AuthGuard] },
+  { path: 'surveys', loadComponent: () => import('./surveys/survey-flow/survey-wrapper.component')
+    .then((mod) => mod.SurveyWrapperComponent), canActivate: [AuthGuard] },
   { path: '', loadComponent: () => import('./first-time/landing/landing.component')
     .then((mod) => mod.LandingComponent), canActivate: [AuthGuard] },
   { path: '**', redirectTo: 'landing', pathMatch: 'full' },

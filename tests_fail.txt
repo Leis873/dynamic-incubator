@@ -1,0 +1,398 @@
+PASS src/app/surveys/survey-flow/steps/step-success/step-success.component.spec.ts (20.226 s)
+PASS src/app/main/home/home.component.spec.ts (20.439 s)
+PASS src/app/surveys/survey-flow/steps/step5-review/step5-review.component.spec.ts (20.56 s)
+PASS src/app/app.component.spec.ts (20.679 s)
+FAIL src/app/surveys/survey-flow/steps/step2-feedback/step2-feedback.component.spec.ts (20.735 s)
+  ● Step2FeedbackComponent › renders textarea
+
+    NG01352: If ngModel is used within a form tag, either the name attribute must be set or the form
+        control must be defined as 'standalone' in ngModelOptions.
+
+        Example 1: <input [(ngModel)]="person.firstName" name="first">
+        Example 2: <input [(ngModel)]="person.firstName" [ngModelOptions]="{standalone: true}">
+
+      at missingNameException (node_modules/@angular/forms/fesm2022/forms.mjs:3837:12)
+      at _NgModel._checkName (node_modules/@angular/forms/fesm2022/forms.mjs:4160:19)
+      at _NgModel._checkForErrors (node_modules/@angular/forms/fesm2022/forms.mjs:4143:14)
+      at _NgModel.ngOnChanges (node_modules/@angular/forms/fesm2022/forms.mjs:4070:14)
+      at _NgModel.rememberChangeHistoryAndInvokeOnChangesHook (node_modules/@angular/core/fesm2022/core.mjs:4114:14)
+      at callHookInternal (node_modules/@angular/core/fesm2022/core.mjs:5154:14)
+      at callHook (node_modules/@angular/core/fesm2022/core.mjs:5185:9)
+      at callHooks (node_modules/@angular/core/fesm2022/core.mjs:5135:17)
+      at executeInitAndCheckHooks (node_modules/@angular/core/fesm2022/core.mjs:5085:9)
+      at refreshView (node_modules/@angular/core/fesm2022/core.mjs:13792:21)
+      at detectChangesInView (node_modules/@angular/core/fesm2022/core.mjs:13993:9)
+      at detectChangesInViewIfAttached (node_modules/@angular/core/fesm2022/core.mjs:13953:5)
+      at detectChangesInComponent (node_modules/@angular/core/fesm2022/core.mjs:13942:5)
+      at detectChangesInChildComponents (node_modules/@angular/core/fesm2022/core.mjs:14006:9)
+      at refreshView (node_modules/@angular/core/fesm2022/core.mjs:13831:13)
+      at detectChangesInView (node_modules/@angular/core/fesm2022/core.mjs:13993:9)
+      at detectChangesInViewWhileDirty (node_modules/@angular/core/fesm2022/core.mjs:13688:9)
+      at detectChangesInternal (node_modules/@angular/core/fesm2022/core.mjs:13667:9)
+      at ViewRef$1.detectChanges (node_modules/@angular/core/fesm2022/core.mjs:14297:9)
+      at node_modules/@angular/core/fesm2022/testing.mjs:362:36
+      at _ZoneDelegate.invoke (node_modules/zone.js/bundles/zone.umd.js:416:32)
+      at ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvoke (node_modules/zone.js/bundles/zone-testing.umd.js:2176:43)
+      at _ZoneDelegate.invoke (node_modules/zone.js/bundles/zone.umd.js:415:38)
+      at Object.onInvoke (node_modules/@angular/core/fesm2022/core.mjs:7251:33)
+      at _ZoneDelegate.invoke (node_modules/zone.js/bundles/zone.umd.js:415:38)
+      at ZoneImpl.run (node_modules/zone.js/bundles/zone.umd.js:147:47)
+      at NgZone.run (node_modules/@angular/core/fesm2022/core.mjs:7097:28)
+      at PseudoApplicationComponentFixture.detectChanges (node_modules/@angular/core/fesm2022/testing.mjs:361:22)
+      at detectChanges (node_modules/@testing-library/angular/fesm2022/testing-library-angular.mjs:159:32)
+      at node_modules/@testing-library/angular/fesm2022/testing-library-angular.mjs:163:13
+      at fulfilled (node_modules/@testing-library/angular/fesm2022/testing-library-angular.mjs:58:24)
+      at _ZoneDelegate.invoke (node_modules/zone.js/bundles/zone.umd.js:416:32)
+      at ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvoke (node_modules/zone.js/bundles/zone-testing.umd.js:2176:43)
+      at _ZoneDelegate.invoke (node_modules/zone.js/bundles/zone.umd.js:415:38)
+      at ZoneImpl.run (node_modules/zone.js/bundles/zone.umd.js:147:47)
+      at node_modules/zone.js/bundles/zone.umd.js:2598:42
+      at _ZoneDelegate.invokeTask (node_modules/zone.js/bundles/zone.umd.js:449:37)
+      at ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvokeTask (node_modules/zone.js/bundles/zone-testing.umd.js:2207:43)
+      at _ZoneDelegate.invokeTask (node_modules/zone.js/bundles/zone.umd.js:448:42)
+      at ZoneImpl.runTask (node_modules/zone.js/bundles/zone.umd.js:196:51)
+      at drainMicroTaskQueue (node_modules/zone.js/bundles/zone.umd.js:638:39)
+
+PASS src/app/surveys/survey-flow/steps/step4-likert/step4-likert.component.spec.ts (20.815 s)
+PASS src/app/surveys/survey-flow/steps/step3-ranking/step3-ranking.component.spec.ts (20.907 s)
+FAIL src/app/surveys/survey-flow/steps/step1-form/step1-form.component.spec.ts (20.945 s)
+  ● Step1FormComponent › renders form elements
+
+    NG01352: If ngModel is used within a form tag, either the name attribute must be set or the form
+        control must be defined as 'standalone' in ngModelOptions.
+
+        Example 1: <input [(ngModel)]="person.firstName" name="first">
+        Example 2: <input [(ngModel)]="person.firstName" [ngModelOptions]="{standalone: true}">
+
+      at missingNameException (node_modules/@angular/forms/fesm2022/forms.mjs:3837:12)
+      at _NgModel._checkName (node_modules/@angular/forms/fesm2022/forms.mjs:4160:19)
+      at _NgModel._checkForErrors (node_modules/@angular/forms/fesm2022/forms.mjs:4143:14)
+      at _NgModel.ngOnChanges (node_modules/@angular/forms/fesm2022/forms.mjs:4070:14)
+      at _NgModel.rememberChangeHistoryAndInvokeOnChangesHook (node_modules/@angular/core/fesm2022/core.mjs:4114:14)
+      at callHookInternal (node_modules/@angular/core/fesm2022/core.mjs:5154:14)
+      at callHook (node_modules/@angular/core/fesm2022/core.mjs:5185:9)
+      at callHooks (node_modules/@angular/core/fesm2022/core.mjs:5135:17)
+      at executeInitAndCheckHooks (node_modules/@angular/core/fesm2022/core.mjs:5085:9)
+      at selectIndexInternal (node_modules/@angular/core/fesm2022/core.mjs:11912:17)
+      at ɵɵadvance (node_modules/@angular/core/fesm2022/core.mjs:11895:5)
+      at Step1FormComponent_Template (ng:/Step1FormComponent.js:67:9)
+      at executeTemplate (node_modules/@angular/core/fesm2022/core.mjs:12159:9)
+      at refreshView (node_modules/@angular/core/fesm2022/core.mjs:13777:13)
+      at detectChangesInView (node_modules/@angular/core/fesm2022/core.mjs:13993:9)
+      at detectChangesInViewIfAttached (node_modules/@angular/core/fesm2022/core.mjs:13953:5)
+      at detectChangesInComponent (node_modules/@angular/core/fesm2022/core.mjs:13942:5)
+      at detectChangesInChildComponents (node_modules/@angular/core/fesm2022/core.mjs:14006:9)
+      at refreshView (node_modules/@angular/core/fesm2022/core.mjs:13831:13)
+      at detectChangesInView (node_modules/@angular/core/fesm2022/core.mjs:13993:9)
+      at detectChangesInViewWhileDirty (node_modules/@angular/core/fesm2022/core.mjs:13688:9)
+      at detectChangesInternal (node_modules/@angular/core/fesm2022/core.mjs:13667:9)
+      at ViewRef$1.detectChanges (node_modules/@angular/core/fesm2022/core.mjs:14297:9)
+      at node_modules/@angular/core/fesm2022/testing.mjs:362:36
+      at _ZoneDelegate.invoke (node_modules/zone.js/bundles/zone.umd.js:416:32)
+      at ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvoke (node_modules/zone.js/bundles/zone-testing.umd.js:2176:43)
+      at _ZoneDelegate.invoke (node_modules/zone.js/bundles/zone.umd.js:415:38)
+      at Object.onInvoke (node_modules/@angular/core/fesm2022/core.mjs:7251:33)
+      at _ZoneDelegate.invoke (node_modules/zone.js/bundles/zone.umd.js:415:38)
+      at ZoneImpl.run (node_modules/zone.js/bundles/zone.umd.js:147:47)
+      at NgZone.run (node_modules/@angular/core/fesm2022/core.mjs:7097:28)
+      at PseudoApplicationComponentFixture.detectChanges (node_modules/@angular/core/fesm2022/testing.mjs:361:22)
+      at detectChanges (node_modules/@testing-library/angular/fesm2022/testing-library-angular.mjs:159:32)
+      at node_modules/@testing-library/angular/fesm2022/testing-library-angular.mjs:163:13
+      at fulfilled (node_modules/@testing-library/angular/fesm2022/testing-library-angular.mjs:58:24)
+      at _ZoneDelegate.invoke (node_modules/zone.js/bundles/zone.umd.js:416:32)
+      at ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvoke (node_modules/zone.js/bundles/zone-testing.umd.js:2176:43)
+      at _ZoneDelegate.invoke (node_modules/zone.js/bundles/zone.umd.js:415:38)
+      at ZoneImpl.run (node_modules/zone.js/bundles/zone.umd.js:147:47)
+      at node_modules/zone.js/bundles/zone.umd.js:2598:42
+      at _ZoneDelegate.invokeTask (node_modules/zone.js/bundles/zone.umd.js:449:37)
+      at ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvokeTask (node_modules/zone.js/bundles/zone-testing.umd.js:2207:43)
+      at _ZoneDelegate.invokeTask (node_modules/zone.js/bundles/zone.umd.js:448:42)
+      at ZoneImpl.runTask (node_modules/zone.js/bundles/zone.umd.js:196:51)
+      at drainMicroTaskQueue (node_modules/zone.js/bundles/zone.umd.js:638:39)
+
+PASS src/app/first-time/consent/consent.component.spec.ts (21.372 s)
+FAIL src/app/surveys/survey-flow/survey-wrapper.component.spec.ts (21.752 s)
+  ● SurveyWrapperComponent › renders progress dots and basic layout
+
+    NG01352: If ngModel is used within a form tag, either the name attribute must be set or the form
+        control must be defined as 'standalone' in ngModelOptions.
+
+        Example 1: <input [(ngModel)]="person.firstName" name="first">
+        Example 2: <input [(ngModel)]="person.firstName" [ngModelOptions]="{standalone: true}">
+
+      at missingNameException (node_modules/@angular/forms/fesm2022/forms.mjs:3837:12)
+      at _NgModel._checkName (node_modules/@angular/forms/fesm2022/forms.mjs:4160:19)
+      at _NgModel._checkForErrors (node_modules/@angular/forms/fesm2022/forms.mjs:4143:14)
+      at _NgModel.ngOnChanges (node_modules/@angular/forms/fesm2022/forms.mjs:4070:14)
+      at _NgModel.rememberChangeHistoryAndInvokeOnChangesHook (node_modules/@angular/core/fesm2022/core.mjs:4114:14)
+      at callHookInternal (node_modules/@angular/core/fesm2022/core.mjs:5154:14)
+      at callHook (node_modules/@angular/core/fesm2022/core.mjs:5185:9)
+      at callHooks (node_modules/@angular/core/fesm2022/core.mjs:5135:17)
+      at executeInitAndCheckHooks (node_modules/@angular/core/fesm2022/core.mjs:5085:9)
+      at selectIndexInternal (node_modules/@angular/core/fesm2022/core.mjs:11912:17)
+      at ɵɵadvance (node_modules/@angular/core/fesm2022/core.mjs:11895:5)
+      at Step1FormComponent_Template (ng:/Step1FormComponent.js:67:9)
+      at executeTemplate (node_modules/@angular/core/fesm2022/core.mjs:12159:9)
+      at refreshView (node_modules/@angular/core/fesm2022/core.mjs:13777:13)
+      at detectChangesInView (node_modules/@angular/core/fesm2022/core.mjs:13993:9)
+      at detectChangesInViewIfAttached (node_modules/@angular/core/fesm2022/core.mjs:13953:5)
+      at detectChangesInComponent (node_modules/@angular/core/fesm2022/core.mjs:13942:5)
+      at detectChangesInChildComponents (node_modules/@angular/core/fesm2022/core.mjs:14006:9)
+      at refreshView (node_modules/@angular/core/fesm2022/core.mjs:13831:13)
+      at detectChangesInView (node_modules/@angular/core/fesm2022/core.mjs:13993:9)
+      at detectChangesInViewIfAttached (node_modules/@angular/core/fesm2022/core.mjs:13953:5)
+      at detectChangesInEmbeddedViews (node_modules/@angular/core/fesm2022/core.mjs:13912:13)
+      at refreshView (node_modules/@angular/core/fesm2022/core.mjs:13805:9)
+      at detectChangesInView (node_modules/@angular/core/fesm2022/core.mjs:13993:9)
+      at detectChangesInViewIfAttached (node_modules/@angular/core/fesm2022/core.mjs:13953:5)
+      at detectChangesInEmbeddedViews (node_modules/@angular/core/fesm2022/core.mjs:13912:13)
+      at refreshView (node_modules/@angular/core/fesm2022/core.mjs:13805:9)
+      at detectChangesInView (node_modules/@angular/core/fesm2022/core.mjs:13993:9)
+      at detectChangesInViewIfAttached (node_modules/@angular/core/fesm2022/core.mjs:13953:5)
+      at detectChangesInComponent (node_modules/@angular/core/fesm2022/core.mjs:13942:5)
+      at detectChangesInChildComponents (node_modules/@angular/core/fesm2022/core.mjs:14006:9)
+      at refreshView (node_modules/@angular/core/fesm2022/core.mjs:13831:13)
+      at detectChangesInView (node_modules/@angular/core/fesm2022/core.mjs:13993:9)
+      at detectChangesInViewWhileDirty (node_modules/@angular/core/fesm2022/core.mjs:13688:9)
+      at detectChangesInternal (node_modules/@angular/core/fesm2022/core.mjs:13667:9)
+      at ViewRef$1.detectChanges (node_modules/@angular/core/fesm2022/core.mjs:14297:9)
+      at node_modules/@angular/core/fesm2022/testing.mjs:362:36
+      at _ZoneDelegate.invoke (node_modules/zone.js/bundles/zone.umd.js:416:32)
+      at ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvoke (node_modules/zone.js/bundles/zone-testing.umd.js:2176:43)
+      at _ZoneDelegate.invoke (node_modules/zone.js/bundles/zone.umd.js:415:38)
+      at Object.onInvoke (node_modules/@angular/core/fesm2022/core.mjs:7251:33)
+      at _ZoneDelegate.invoke (node_modules/zone.js/bundles/zone.umd.js:415:38)
+      at ZoneImpl.run (node_modules/zone.js/bundles/zone.umd.js:147:47)
+      at NgZone.run (node_modules/@angular/core/fesm2022/core.mjs:7097:28)
+      at PseudoApplicationComponentFixture.detectChanges (node_modules/@angular/core/fesm2022/testing.mjs:361:22)
+      at detectChanges (node_modules/@testing-library/angular/fesm2022/testing-library-angular.mjs:159:32)
+      at node_modules/@testing-library/angular/fesm2022/testing-library-angular.mjs:163:13
+      at fulfilled (node_modules/@testing-library/angular/fesm2022/testing-library-angular.mjs:58:24)
+      at _ZoneDelegate.invoke (node_modules/zone.js/bundles/zone.umd.js:416:32)
+      at ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvoke (node_modules/zone.js/bundles/zone-testing.umd.js:2176:43)
+      at _ZoneDelegate.invoke (node_modules/zone.js/bundles/zone.umd.js:415:38)
+      at ZoneImpl.run (node_modules/zone.js/bundles/zone.umd.js:147:47)
+      at node_modules/zone.js/bundles/zone.umd.js:2598:42
+      at _ZoneDelegate.invokeTask (node_modules/zone.js/bundles/zone.umd.js:449:37)
+      at ProxyZoneSpec.Object.<anonymous>.ProxyZoneSpec.onInvokeTask (node_modules/zone.js/bundles/zone-testing.umd.js:2207:43)
+      at _ZoneDelegate.invokeTask (node_modules/zone.js/bundles/zone.umd.js:448:42)
+      at ZoneImpl.runTask (node_modules/zone.js/bundles/zone.umd.js:196:51)
+      at drainMicroTaskQueue (node_modules/zone.js/bundles/zone.umd.js:638:39)
+
+PASS src/app/first-time/early-access/early-access.component.spec.ts (21.799 s)
+PASS src/app/shared/redeployment-warning/redeployment-warning.component.spec.ts
+PASS src/app/first-time/landing/landing.component.spec.ts
+PASS src/app/admin/admin-panel/admin-panel.component.spec.ts
+PASS src/app/shared/navbar/navbar.component.spec.ts
+PASS src/app/first-time/login/login.component.spec.ts
+PASS src/app/first-time/onboarding/onboarding.component.spec.ts
+FAIL .agent/skills/angular-component-style/examples/weekly-goals/weekly-goal-item/weekly-goal-item.component.spec.ts
+  ● Test suite failed to run
+
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goal-item/weekly-goal-item.component.spec.ts[0m:[93m2[0m:[93m23[0m - [91merror[0m[90m TS2307: [0mCannot find module '@testing-library/user-event' or its corresponding type declarations.
+
+    [7m2[0m import userEvent from '@testing-library/user-event';
+    [7m [0m [91m                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goal-item/weekly-goal-item.component.spec.ts[0m:[93m9[0m:[93m32[0m - [91merror[0m[90m TS2307: [0mCannot find module '../../home.model' or its corresponding type declarations.
+
+    [7m9[0m import { WeeklyGoalData } from '../../home.model';
+    [7m [0m [91m                               ~~~~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goal-item/weekly-goal-item.component.spec.ts[0m:[93m10[0m:[93m27[0m - [91merror[0m[90m TS2307: [0mCannot find module '../../home.mock' or its corresponding type declarations.
+
+    [7m10[0m import { MOCK_GOAL } from '../../home.mock';
+    [7m  [0m [91m                          ~~~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goal-item/weekly-goal-item.component.spec.ts[0m:[93m48[0m:[93m41[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeVisible' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m48[0m     expect(screen.getByText(goal.text)).toBeVisible();
+    [7m  [0m [91m                                        ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goal-item/weekly-goal-item.component.spec.ts[0m:[93m51[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeVisible' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m51[0m     expect(hashtag).toBeVisible();
+    [7m  [0m [91m                    ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goal-item/weekly-goal-item.component.spec.ts[0m:[93m59[0m:[93m51[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeVisible' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m59[0m     expect(screen.getByText('Updated Goal Text')).toBeVisible();
+    [7m  [0m [91m                                                  ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goal-item/weekly-goal-item.component.spec.ts[0m:[93m60[0m:[93m42[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeVisible' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m60[0m     expect(screen.getByText('#updated')).toBeVisible();
+    [7m  [0m [91m                                         ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goal-item/weekly-goal-item.component.spec.ts[0m:[93m70[0m:[93m22[0m - [91merror[0m[90m TS2339: [0mProperty 'toHaveStyle' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m70[0m     expect(goalText).toHaveStyle({ textDecoration: 'none' });
+    [7m  [0m [91m                     ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goal-item/weekly-goal-item.component.spec.ts[0m:[93m77[0m:[93m22[0m - [91merror[0m[90m TS2339: [0mProperty 'toHaveStyle' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m77[0m     expect(goalText).toHaveStyle({ textDecoration: 'line-through' });
+    [7m  [0m [91m                     ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goal-item/weekly-goal-item.component.spec.ts[0m:[93m87[0m:[93m41[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeVisible' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m87[0m     expect(screen.getByText(goal.text)).toBeVisible();
+    [7m  [0m [91m                                        ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goal-item/weekly-goal-item.component.spec.ts[0m:[93m88[0m:[93m41[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeInTheDocument' does not exist on type 'Matchers<void, HTMLElement>'.
+
+    [7m88[0m     expect(screen.queryByText('#')).not.toBeInTheDocument();
+    [7m  [0m [91m                                        ~~~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goal-item/weekly-goal-item.component.spec.ts[0m:[93m102[0m:[93m26[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeChecked' does not exist on type 'Matchers<void, HTMLInputElement>'.
+
+    [7m102[0m     expect(checkbox).not.toBeChecked();
+    [7m   [0m [91m                         ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goal-item/weekly-goal-item.component.spec.ts[0m:[93m108[0m:[93m22[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeChecked' does not exist on type 'JestMatchers<HTMLInputElement>'.
+
+    [7m108[0m     expect(checkbox).toBeChecked();
+    [7m   [0m [91m                     ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goal-item/weekly-goal-item.component.spec.ts[0m:[93m115[0m:[93m22[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeChecked' does not exist on type 'JestMatchers<HTMLInputElement>'.
+
+    [7m115[0m     expect(checkbox).toBeChecked();
+    [7m   [0m [91m                     ~~~~~~~~~~~[0m
+
+FAIL .agent/skills/angular-component-style/examples/weekly-goals/weekly-goals-modal/weekly-goals-modal.component.spec.ts
+  ● Test suite failed to run
+
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals-modal/weekly-goals-modal.component.spec.ts[0m:[93m2[0m:[93m27[0m - [91merror[0m[90m TS2307: [0mCannot find module '@testing-library/user-event' or its corresponding type declarations.
+
+    [7m2[0m import { userEvent } from '@testing-library/user-event';
+    [7m [0m [91m                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals-modal/weekly-goals-modal.component.spec.ts[0m:[93m5[0m:[93m32[0m - [91merror[0m[90m TS2307: [0mCannot find module '../../home.model' or its corresponding type declarations.
+
+    [7m5[0m import { WeeklyGoalData } from '../../home.model';
+    [7m [0m [91m                               ~~~~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals-modal/weekly-goals-modal.component.spec.ts[0m:[93m11[0m:[93m38[0m - [91merror[0m[90m TS2307: [0mCannot find module 'src/app/shared/components/loading-icon/loading-icon.component' or its corresponding type declarations.
+
+    [7m11[0m import { LoadingIconComponent } from 'src/app/shared/components/loading-icon/loading-icon.component';
+    [7m  [0m [91m                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals-modal/weekly-goals-modal.component.spec.ts[0m:[93m13[0m:[93m56[0m - [91merror[0m[90m TS2307: [0mCannot find module '../../home.mock' or its corresponding type declarations.
+
+    [7m13[0m import { MOCK_INCOMPLETE_GOALS, MOCK_GOAL_DATAS } from '../../home.mock';
+    [7m  [0m [91m                                                       ~~~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals-modal/weekly-goals-modal.component.spec.ts[0m:[93m85[0m:[93m68[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m85[0m     expect(screen.getByRole('heading', { name: /Weekly Goals/i })).toBeInTheDocument();
+    [7m  [0m [91m                                                                   ~~~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals-modal/weekly-goals-modal.component.spec.ts[0m:[93m87[0m:[93m51[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeVisible' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m87[0m       expect(screen.getByDisplayValue(goal.text)).toBeVisible();
+    [7m  [0m [91m                                                  ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals-modal/weekly-goals-modal.component.spec.ts[0m:[93m89[0m:[93m59[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m89[0m     expect(screen.getByRole('button', { name: /Save/i })).toBeInTheDocument();
+    [7m  [0m [91m                                                          ~~~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals-modal/weekly-goals-modal.component.spec.ts[0m:[93m100[0m:[93m26[0m - [91merror[0m[90m TS2339: [0mProperty 'toHaveAttribute' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m100[0m     expect(newGoalInput).toHaveAttribute('cdkfocusinitial');
+    [7m   [0m [91m                         ~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals-modal/weekly-goals-modal.component.spec.ts[0m:[93m101[0m:[93m26[0m - [91merror[0m[90m TS2339: [0mProperty 'toHaveValue' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m101[0m     expect(newGoalInput).toHaveValue('');
+    [7m   [0m [91m                         ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals-modal/weekly-goals-modal.component.spec.ts[0m:[93m111[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeDisabled' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m111[0m     expect(saveBtn).toBeDisabled();
+    [7m   [0m [91m                    ~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals-modal/weekly-goals-modal.component.spec.ts[0m:[93m119[0m:[93m42[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m119[0m     expect(screen.getByTestId('loader')).toBeInTheDocument();
+    [7m   [0m [91m                                         ~~~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals-modal/weekly-goals-modal.component.spec.ts[0m:[93m120[0m:[93m44[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeInTheDocument' does not exist on type 'Matchers<void, HTMLElement>'.
+
+    [7m120[0m     expect(screen.queryByRole('form')).not.toBeInTheDocument();
+    [7m   [0m [91m                                           ~~~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals-modal/weekly-goals-modal.component.spec.ts[0m:[93m137[0m:[93m44[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeVisible' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m137[0m     expect(screen.getByText(/Editing 1/i)).toBeVisible();
+    [7m   [0m [91m                                           ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals-modal/weekly-goals-modal.component.spec.ts[0m:[93m157[0m:[93m43[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeVisible' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m157[0m     expect(screen.getByText(/Adding 1/i)).toBeVisible();
+    [7m   [0m [91m                                          ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals-modal/weekly-goals-modal.component.spec.ts[0m:[93m167[0m:[93m45[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeVisible' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m167[0m     expect(screen.getByText(/Deleting 1/i)).toBeVisible();
+    [7m   [0m [91m                                            ~~~~~~~~~~~[0m
+
+FAIL .agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts
+  ● Test suite failed to run
+
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m2[0m:[93m27[0m - [91merror[0m[90m TS2307: [0mCannot find module '@testing-library/user-event' or its corresponding type declarations.
+
+    [7m2[0m import { userEvent } from '@testing-library/user-event';
+    [7m [0m [91m                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m15[0m:[93m33[0m - [91merror[0m[90m TS2307: [0mCannot find module 'src/app/core/store/weekly-goal/weekly-goal.store' or its corresponding type declarations.
+
+    [7m15[0m import { WeeklyGoalStore } from 'src/app/core/store/weekly-goal/weekly-goal.store';
+    [7m  [0m [91m                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m16[0m:[93m36[0m - [91merror[0m[90m TS2307: [0mCannot find module 'src/app/core/store/quarterly-goal/quarterly-goal.store' or its corresponding type declarations.
+
+    [7m16[0m import { QuarterlyGoalStore } from 'src/app/core/store/quarterly-goal/quarterly-goal.store';
+    [7m  [0m [91m                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m17[0m:[93m30[0m - [91merror[0m[90m TS2307: [0mCannot find module 'src/app/core/store/hashtag/hashtag.store' or its corresponding type declarations.
+
+    [7m17[0m import { HashtagStore } from 'src/app/core/store/hashtag/hashtag.store';
+    [7m  [0m [91m                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m19[0m:[93m31[0m - [91merror[0m[90m TS2307: [0mCannot find module 'src/app/core/store/weekly-goal/weekly-goal.mock' or its corresponding type declarations.
+
+    [7m19[0m import { WEEKLYGOAL_DB } from 'src/app/core/store/weekly-goal/weekly-goal.mock';
+    [7m  [0m [91m                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m81[0m:[93m50[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeVisible' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m81[0m       expect(await screen.findByText(goal.text)).toBeVisible();
+    [7m  [0m [91m                                                 ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m96[0m:[93m53[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeVisible' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m96[0m     expect(within(dialog).getByText(/Deleting 1/i)).toBeVisible();
+    [7m  [0m [91m                                                    ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m104[0m:[93m52[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeVisible' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m104[0m     expect(within(dialog).getByText(/Editing 1/i)).toBeVisible();
+    [7m   [0m [91m                                                   ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m109[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeDisabled' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m109[0m     expect(saveBtn).toBeDisabled();
+    [7m   [0m [91m                    ~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m133[0m:[93m25[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeDisabled' does not exist on type 'Matchers<void, HTMLElement>'.
+
+    [7m133[0m     expect(saveBtn).not.toBeDisabled();
+    [7m   [0m [91m                        ~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m138[0m:[93m50[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeVisible' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m138[0m     expect(await screen.findByText(updatedText)).toBeVisible();
+    [7m   [0m [91m                                                 ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m139[0m:[93m43[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeVisible' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m139[0m     expect(screen.getByText(newGoalText)).toBeVisible();
+    [7m   [0m [91m                                          ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m144[0m:[93m65[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeVisible' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m144[0m     expect(await screen.findByText(/Marked goal as complete/i)).toBeVisible();
+    [7m   [0m [91m                                                                ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m148[0m:[93m67[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeVisible' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m148[0m     expect(await screen.findByText(/Marked goal as incomplete/i)).toBeVisible();
+    [7m   [0m [91m                                                                  ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m162[0m:[93m72[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeVisible' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m162[0m     expect(await screen.findByText(/No weekly goals at the moment!/i)).toBeVisible();
+    [7m   [0m [91m                                                                       ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m163[0m:[93m44[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeInTheDocument' does not exist on type 'Matchers<void, HTMLElement>'.
+
+    [7m163[0m     expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    [7m   [0m [91m                                           ~~~~~~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m199[0m:[93m42[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeVisible' does not exist on type 'JestMatchers<HTMLElement>'.
+
+    [7m199[0m       expect(screen.getByRole('dialog')).toBeVisible();
+    [7m   [0m [91m                                         ~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m200[0m:[93m27[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeDisabled' does not exist on type 'Matchers<void, HTMLElement>'.
+
+    [7m200[0m       expect(saveBtn).not.toBeDisabled();
+    [7m   [0m [91m                          ~~~~~~~~~~~~[0m
+    [96m.agent/skills/angular-component-style/examples/weekly-goals/weekly-goals.component.spec.ts[0m:[93m230[0m:[93m53[0m - [91merror[0m[90m TS2339: [0mProperty 'toBeInTheDocument' does not exist on type 'Matchers<void, HTMLElement>'.
+
+    [7m230[0m     expect(screen.queryByText(/Weekly Goals/i)).not.toBeInTheDocument();
+    [7m   [0m [91m                                                    ~~~~~~~~~~~~~~~~~[0m
+
+A worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.
+Test Suites: 6 failed, 14 passed, 20 total
+Tests:       3 failed, 14 passed, 17 total
+Snapshots:   0 total
+Time:        33.792 s, estimated 48 s
+Ran all test suites.

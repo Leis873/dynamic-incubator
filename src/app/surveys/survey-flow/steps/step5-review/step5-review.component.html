@@ -1,0 +1,31 @@
+<section class="step-form-container" @fadeIn>
+  <header>
+    <h2>Review & Comparison</h2>
+    <p class="description">Compare your feedback with the student average and share your final thoughts.</p>
+  </header>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <h3>Priority Discordance</h3>
+      <div class="comparison">
+        <p><strong>You Ranked #1:</strong> <br/>{{ myTopRank() }}</p>
+        <p><strong>Others Said #1:</strong> <br/>{{ averageTopRank() }}</p>
+      </div>
+      <div class="input-wrapper">
+        <label for="rankDiscrep">Why do you think these rank differently?</label>
+        <textarea id="rankDiscrep" name="rankDiscrep" [ngModel]="rankDiscrepancy()" (ngModelChange)="rankDiscrepancy.set($event); onInputChanged()" rows="3"></textarea>
+      </div>
+    </div>
+    
+    <div class="metric-card">
+      <h3>Area of High Agreement</h3>
+      <div class="comparison">
+        <p>Both you and 80% of students agreed strongly about <strong>Lack of Core Flexibility</strong>.</p>
+      </div>
+      <div class="input-wrapper">
+        <label for="rankAgreem">Do you have thoughts on resolving this?</label>
+        <textarea id="rankAgreem" name="rankAgreement" [ngModel]="rankAgreement()" (ngModelChange)="rankAgreement.set($event); onInputChanged()" rows="3"></textarea>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,4 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy, input, output, inject, WritableSignal, Signal, signal, computed, Inject, Injector } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { HomeAnimations } from './home.animations';
 import { User } from 'src/app/core/store/user/user.model';
 import { AuthStore } from 'src/app/core/store/auth/auth.store';
@@ -14,6 +15,7 @@ import { NavbarComponent } from 'src/app/shared/navbar/navbar.component';
   animations: HomeAnimations,
   imports: [
     NavbarComponent,
+    RouterLink,
   ],
 })
 export class HomeComponent implements OnInit {

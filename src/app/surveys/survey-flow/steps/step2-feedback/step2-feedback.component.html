@@ -1,0 +1,15 @@
+<section class="step-form-container" @fadeIn>
+  <header>
+    <h2>Academic Support</h2>
+    <p class="description">Can you share a specific instance or experience referencing your academic support at UCSC?</p>
+  </header>
+
+  <form (submit)="$event.preventDefault()" class="form-grid">
+    <div class="form-group">
+      <div class="input-wrapper">
+        <label for="academicSupport">Your Feedback</label>
+        <textarea id="academicSupport" name="academicSupport" [ngModel]="academicSupport()" (ngModelChange)="academicSupport.set($event); onInputChanged()" rows="8" placeholder="I found the advising center..."></textarea>
+      </div>
+    </div>
+  </form>
+</section>

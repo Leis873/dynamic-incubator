@@ -1,0 +1,169 @@
+
+$primary-green: #5cb85c;
+$light-bg: #fafafa;
+$border-color: #e0e0e0;
+$text-dark: #333;
+$text-light: #666;
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: $light-bg;
+  font-family: 'Inter', sans-serif;
+}
+
+.survey-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: white;
+  border-bottom: 3px solid rgba($primary-green, 0.2);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: darken($primary-green, 15%);
+    font-weight: 600;
+    font-size: 1.1rem;
+    
+    .icon { font-size: 1.5rem; }
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    font-weight: 500;
+
+    a {
+      color: $text-dark;
+      text-decoration: none;
+      &.active {
+        color: darken($primary-green, 15%);
+      }
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      
+      img {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+      }
+      
+      .logout-btn {
+        background: none;
+        border: none;
+        color: $text-light;
+        cursor: pointer;
+        font-weight: 500;
+        &:hover { color: $text-dark; }
+      }
+    }
+  }
+}
+
+.survey-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+
+  .progress-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+
+    .dots-placeholder {
+      display: flex;
+      gap: 0.5rem;
+      
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: #dcdcdc;
+        
+        &.filled {
+          background-color: $primary-green;
+        }
+      }
+    }
+  }
+
+  .step-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    padding: 3rem;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    border: 3px solid #2196F3; /* Adding the blue accent border from mockups */
+    
+    .step-navigation {
+      margin-top: auto;
+      padding-top: 3rem;
+      display: flex;
+      justify-content: space-between;
+      
+      button {
+        padding: 0.75rem 1.5rem;
+        border-radius: 20px;
+        font-weight: 500;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        &.primary-btn {
+          background-color: $primary-green;
+          color: white;
+          border: none;
+        }
+        
+        &.secondary-btn {
+          background-color: transparent;
+          color: white;
+          background-color: rgba($primary-green, 0.8);
+          border: none;
+        }
+      }
+    }
+
+    .success-screen {
+      text-align: center;
+      margin: auto;
+      
+      h2 {
+        color: $text-dark;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+      p {
+        color: $text-light;
+        margin-bottom: 2rem;
+        a { color: $primary-green; }
+      }
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .survey-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .survey-container .step-card {
+    padding: 1.5rem;
+  }
+}

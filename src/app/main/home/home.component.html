@@ -1,6 +1,12 @@
 <app-navbar></app-navbar>
-<div class="home-container">
+<div class="home-container" style="padding: 2rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-top: 2rem;">
   @if (currentUser()) {
-    {{ currentUser().name }}
+    <h2>Welcome back, {{ currentUser().name }}!</h2>
+  } @else {
+    <h2>Welcome!</h2>
   }
+  <p style="color: #666; margin-bottom: 1rem;">Ready to share your feedback?</p>
+  <a routerLink="/surveys" style="padding: 0.75rem 1.5rem; background: #5cb85c; color: white; text-decoration: none; border-radius: 20px; font-weight: 500; display: inline-block;">
+    Take the Student Success Survey
+  </a>
 </div>

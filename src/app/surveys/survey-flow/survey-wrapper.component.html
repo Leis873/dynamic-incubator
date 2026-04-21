@@ -1,0 +1,64 @@
+<header class="survey-header">
+  <div class="brand">
+    <span class="icon">&#128200;</span>
+    <span class="brand-name">Dynamic Surveys</span>
+  </div>
+  <nav class="nav-links">
+    <a routerLink="/surveys" class="active">Surveys</a>
+    <div class="user-profile">
+      <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Profile" />
+      <button class="logout-btn" (click)="onLogout()">Log out</button>
+    </div>
+  </nav>
+</header>
+
+<main class="survey-container">
+  @if (!isCompleted()) {
+    <div class="progress-section">
+      <!-- <app-survey-progress-dots [totalSteps]="5" [currentStep]="currentStep()"></app-survey-progress-dots> -->
+      <div class="dots-placeholder">
+        @for (item of [1,2,3,4,5]; track item) {
+          <span class="dot" [class.filled]="item <= currentStep()"></span>
+        }
+      </div>
+    </div>
+  }
+
+  <article class="step-card">
+    @if (isCompleted()) {
+      <app-step-success (returnHome)="store.reset()"></app-step-success>
+    } @else {
+      <!-- Dynamic Step Rendering -->
+      @switch (currentStep()) {
+        @case (1) {
+          <app-step1-form (updateForm)="store.updateResponse($event)"></app-step1-form>
+        }
+        @case (2) {
+          <app-step2-feedback (updateForm)="store.updateResponse($event)"></app-step2-feedback>
+        }
+        @case (3) {
+          <app-step3-ranking (updateForm)="store.updateResponse($event)"></app-step3-ranking>
+        }
+        @case (4) {
+          <app-step4-likert (updateForm)="store.updateResponse($event)"></app-step4-likert>
+        }
+        @case (5) {
+          <app-step5-review 
+            [response]="store.response()" 
+            [mockData]="mockData()"
+            (updateForm)="store.updateResponse($event)">
+          </app-step5-review>
+        }
+      }
+
+      <footer class="step-navigation">
+        @if (currentStep() > 1) {
+          <button class="secondary-btn prev-btn" (click)="onPrevious()">&lt; Previous</button>
+        } @else {
+          <div></div> <!-- Spacer -->
+        }
+        <button class="primary-btn next-btn" (click)="onNext()">Next &gt;</button>
+      </footer>
+    }
+  </article>
+</main>

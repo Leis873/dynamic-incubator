@@ -1,16 +1,27 @@
-# Feature Specification: Student Survey Landing Page
+# Feature Specification: Student Survey Initial Page
 
 **Feature Branch**: `feat/1-survey-landing`  
 **Created**: 2026-04-16  
 **Status**: Draft  
-**Input**: User description: "Add a landing page which is also the start of a student feedback survey."
+**Input**: User description: "Add a landing page which is also the start of a student feedback survey." (Clarification: This is actually the initial page and not a general landing page)
 **Resolves #1**
+
+## Clarifications
+### Session 2026-04-21
+- Q: How should we supply the 'Others said' comparison data for Step 5? → A: Hardcode mocked aggregated statistical data directly in the frontend component/service.
+- Q: Should this feature implement all 5 survey steps, or just the wrapper with placeholders for steps 2-5? → A: Build everything now (all 5 steps and final success screen).
+- Q: Is this feature considered a general application "landing page", or specifically the start of the survey? → A: This is actually the initial page of the survey and not the landing page.
+
+### Session 2026-04-16
+- Q: Since the navigation bar shows an authenticated user, should the Name and Email fields be pre-filled from the user's profile? → A: Yes, pre-fill Name and Email from profile but allow editing.
+- Q: When the user clicks "Next >", should the form data only be saved to local state, or submitted immediately to an API? → A: Save data to local state only (perform the final backend submission at step 5).
+- Q: The UI intro text says "Your responses will be shared anonymously," yet the form captures Name/Email. How should this privacy contradiction be handled? → A: Keep the Name/Email fields; ensure the system only obfuscates/hides identity on reporting dashboards.
 
 ## Assumptions
 
-- Based on the progress indicator (5 dots, first is filled), clicking "Next >" takes the user to step 2 of 5 in the survey flow. Implementation of step 2 is out of scope for this specific issue, which focuses on the landing page layout and step 1.
+- The feature encompasses the entire 5-step survey flow (Form, Textarea, Ranking, Likert, Commenting on metrics) and a final completion screen.
 - The "Surveys" and "Log out" navigation links are either existing features to integrate with, or stubbed for this feature. Building the entire surveys dashboard is out of scope.
-- Name and Email fields are mandatory for submission.
+- Name and Email fields in step 1 are mandatory to proceed to step 2.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -24,8 +35,9 @@ A student visits the application to provide feedback on how the university can b
 
 **Acceptance Scenarios**:
 
-1. **Given** a student is on the main landing page, **When** they view the page, **Then** they see the "UCSC Student Success Survey" title, an introductory message, and fields for Name, Email, and their feedback.
-2. **Given** a student is filling out the survey, **When** they provide their Name, Email, and feedback and click "Next >", **Then** the local state is updated and the user is transitioned to the next step.
+1. **Given** a student is on the initial survey page, **When** they view the page, **Then** they see the "UCSC Student Success Survey" title, an introductory message, and fields for Name, Email, and their feedback.
+2. **Given** a student is filling out the survey, **When** they provide their step 1 data and click "Next >", **Then** the local state is updated and the user is transitioned to step 2.
+3. **Given** a student navigates through steps 2-5 (free text, ranking, likert scale, review), **When** they complete the survey, **Then** they are presented with a final 'Thanks for your response' success screen.
 
 ---
 
@@ -39,7 +51,7 @@ A user interacts with the top navigation bar to access different parts of the ap
 
 **Acceptance Scenarios**:
 
-1. **Given** a user is on the landing page, **When** they click "Surveys" in the navigation bar, **Then** they are taken to the surveys dashboard.
+1. **Given** a user is on the initial survey page, **When** they click "Surveys" in the navigation bar, **Then** they are taken to the surveys dashboard.
 2. **Given** a user is authenticated, **When** they click "Log out", **Then** their session is ended and they are returned to the public login screen.
 
 ---
@@ -56,12 +68,15 @@ A user interacts with the top navigation bar to access different parts of the ap
 
 - **FR-001**: System MUST display a centered main content card with the title "UCSC Student Success Survey".
 - **FR-002**: System MUST render an introductory message regarding survey purpose and a privacy note.
-- **FR-003**: System MUST capture the user's first and last name in a single text input.
-- **FR-004**: System MUST capture the user's email address in an email-validated text input.
-- **FR-005**: System MUST capture open-ended text feedback via a multi-line textarea input.
-- **FR-006**: System MUST provide a top navigation bar containing a brand logo on the left, and a "Surveys" link alongside a user profile/logout section on the right.
-- **FR-007**: System MUST display a visual progress indicator depicting 5 total steps, with the current first step highlighted.
-- **FR-008**: System MUST allow users to validate and proceed to the next step via a primary "Next >" action button located at the bottom right.
+- **FR-003**: System MUST capture the user's first and last name and email (Step 1).
+- **FR-004**: System MUST capture open-ended text feedback via a multi-line textarea input (Steps 1 & 2).
+- **FR-005**: System MUST allow ranking 8 specific areas via drag-and-drop or numbered inputs (Step 3).
+- **FR-006**: System MUST supply a Likert scale matrix for 3 distinct experiential questions (Step 4).
+- **FR-007**: System MUST provide a final comparative review step capturing typed comments regarding metric divergences (Step 5).
+- **FR-008**: System MUST provide a top navigation bar containing a brand logo on the left, and a "Surveys" link alongside a user profile/logout section on the right.
+- **FR-009**: System MUST display a visual progress indicator depicting 5 total steps, advancing as the user navigates.
+- **FR-010**: System MUST allow users to navigate Next and Previous. State must be preserved locally across transitions.
+- **FR-011**: System MUST display a final visual "Thanks for your response!" success screen.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -74,5 +89,5 @@ A user interacts with the top navigation bar to access different parts of the ap
 
 - **SC-001**: Users can understand the layout and complete the first page of the survey in under 2 minutes.
 - **SC-002**: Less than 10% of users fail form validation when attempting to proceed to the next step.
-- **SC-003**: 100% of data provided in step 1 is preserved and successfully captured into the local state/store before transitioning to step 2.
-- **SC-004**: The landing page renders interactively on client browsers within 1.5 seconds.
+- **SC-003**: 100% of data provided in step 1 is preserved and successfully captured into the local frontend state/store before transitioning to step 2, without requiring any synchronous backend API calls.
+- **SC-004**: The initial survey page renders interactively on client browsers within 1.5 seconds.
