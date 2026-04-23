@@ -1,18 +1,25 @@
 <section class="step-form-container" @fadeIn>
-  <header>
-    <h2>Ranking Priorities</h2>
-    <p class="description">How would you rank the following areas in order of priority for improvement? (Drag and drop to reorder, 1 being highest priority)</p>
-  </header>
-
-  <div class="ranking-list" cdkDropList (cdkDropListDropped)="drop($event)">
-    @for (item of rankings(); track item; let i = $index) {
-      <div class="ranking-item" cdkDrag>
-        <div class="drag-handle" cdkDragHandle>
-          &#8942;&#8942;
+  <div class="form-grid">
+    <div class="form-group question-row">
+      <div class="question-number">6</div>
+      <div class="input-wrapper">
+        <label>How would you rank the following areas in terms of their likely impact to improve student success at UCSC (1 = would have the greatest positive impact)?</label>
+        
+        <div class="ranking-list" cdkDropList [cdkDropListData]="rankings()" (cdkDropListDropped)="drop($event)">
+          @for (item of rankings(); track item; let i = $index) {
+            <div class="ranking-item" cdkDrag [cdkDragData]="item">
+              <div class="rank-number">{{ i + 1 }}</div>
+              <div class="drag-handle" cdkDragHandle>
+                <div class="dots-icon"></div>
+              </div>
+              <div class="rank-content">
+                <div class="rank-label">{{ item }}</div>
+                <div class="rank-subtext">Drag to reorder this area of improvement</div>
+              </div>
+            </div>
+          }
         </div>
-        <div class="rank-number">{{ i + 1 }}</div>
-        <div class="rank-label">{{ item }}</div>
       </div>
-    }
+    </div>
   </div>
 </section>

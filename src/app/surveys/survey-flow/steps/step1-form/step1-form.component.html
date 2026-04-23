@@ -1,33 +1,29 @@
 <section class="step-form-container" @fadeIn>
-  <header>
-    <h2>Introduction & Basics</h2>
-    <p class="description">Thank you for taking the time to share your feedback about your experience at UCSC. Your input will remain completely anonymous in public dashboards.</p>
-  </header>
-
   <form (submit)="$event.preventDefault()" class="form-grid">
-    <div class="form-group row">
-      <div class="input-wrapper half">
-        <label for="firstName">First Name</label>
-        <input id="firstName" name="firstName" [ngModel]="firstName()" (ngModelChange)="firstName.set($event); onInputChanged()" type="text" placeholder="Slugs" />
-      </div>
-      <div class="input-wrapper half">
-        <label for="lastName">Last Name</label>
-        <input id="lastName" name="lastName" [ngModel]="lastName()" (ngModelChange)="lastName.set($event); onInputChanged()" type="text" placeholder="McSluggington" />
+    
+    <div class="form-group question-row">
+      <div class="question-number">1</div>
+      <div class="input-wrapper">
+        <label for="fullName">Name (first and last)</label>
+        <input id="fullName" name="fullName" [ngModel]="fullName()" (ngModelChange)="fullName.set($event); onInputChanged()" type="text" placeholder="Your answer" />
       </div>
     </div>
 
-    <div class="form-group">
+    <div class="form-group question-row">
+      <div class="question-number">2</div>
       <div class="input-wrapper">
-        <label for="email">Student Email</label>
-        <input id="email" name="email" [ngModel]="email()" (ngModelChange)="email.set($event); onInputChanged()" type="email" placeholder="slugs@ucsc.edu" />
+        <label for="email">Email</label>
+        <input id="email" name="email" [ngModel]="email()" (ngModelChange)="email.set($event); onInputChanged()" type="email" placeholder="Your answer" />
       </div>
     </div>
 
-    <div class="form-group">
+    <div class="form-group question-row">
+      <div class="question-number">3</div>
       <div class="input-wrapper">
-        <label for="feedback">Initial thoughts on your experience</label>
-        <textarea id="feedback" name="feedback" [ngModel]="feedback()" (ngModelChange)="feedback.set($event); onInputChanged()" rows="4" placeholder="Briefly describe what comes to mind..."></textarea>
+        <label for="feedback">What do you think UCSC could do to better support your growth?</label>
+        <textarea id="feedback" name="feedback" [ngModel]="feedback()" (ngModelChange)="feedback.set($event); onInputChanged()" rows="4" placeholder="Provide more academic support (like tutoring)"></textarea>
       </div>
     </div>
+
   </form>
 </section>

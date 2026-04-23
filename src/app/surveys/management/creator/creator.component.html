@@ -1,0 +1,54 @@
+<app-navbar></app-navbar>
+<div class="creator-wrapper">
+  <div class="creator-header">
+    <h2>{{ isEditMode ? 'Edit Survey' : 'Create New Template Survey' }}</h2>
+    <div class="actions">
+      <button class="btn-cancel" (click)="onCancel()">Cancel</button>
+      <button class="btn-save" (click)="onSave()">Save Survey</button>
+    </div>
+  </div>
+
+  <div class="card basic-card">
+    <h3>1. Core Details</h3>
+    <input type="text" class="title-input" placeholder="Survey Title" [(ngModel)]="surveyDef.metadata.title">
+    <textarea class="desc-input" placeholder="Survey Description (Optional)" [(ngModel)]="surveyDef.metadata.description"></textarea>
+    <div class="toggle-row">
+      <label>
+        <input type="checkbox" [(ngModel)]="surveyDef.metadata.isPublic"> Make Publicly Discoverable
+      </label>
+    </div>
+  </div>
+
+  <div class="card questions-card">
+    <h3>2. Lock Prompts</h3>
+    <p class="hint">Questions 1 & 2 are permanently fixed as Name and Email.</p>
+    
+    <label>Question 3 Prompt (Short Text)</label>
+    <input type="text" class="text-input" [(ngModel)]="surveyDef.q3Prompt">
+
+    <label>Question 4 Prompt (Long Text)</label>
+    <textarea class="text-input" [(ngModel)]="surveyDef.q4Prompt"></textarea>
+  </div>
+
+  <div class="card topics-card">
+    <h3>3. Define Likert & Ranking Topics</h3>
+    <p class="hint">These dynamic topics will automatically populate the matrix for Question 5 and the Draggable List for Question 6.</p>
+    
+    <div class="topic-adder">
+      <input type="text" placeholder="e.g. Academic Support" [(ngModel)]="newTopic" (keydown.enter)="addTopic()">
+      <button class="btn-add" (click)="addTopic()">Add Topic</button>
+    </div>
+
+    <div class="topics-list">
+      @for (topic of surveyDef.topics; track $index) {
+        <div class="topic-chip">
+          <span>{{ topic }}</span>
+          <button class="btn-remove" (click)="removeTopic($index)">✕</button>
+        </div>
+      }
+      @if (surveyDef.topics.length === 0) {
+        <span class="empty-hint">No topics added yet. Add at least one!</span>
+      }
+    </div>
+  </div>
+</div>

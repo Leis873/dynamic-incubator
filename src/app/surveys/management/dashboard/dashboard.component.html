@@ -1,0 +1,25 @@
+<app-navbar></app-navbar>
+<div class="dashboard-wrapper">
+  <div class="dashboard-header">
+    <h2>Survey Dashboard</h2>
+    <button class="create-btn" (click)="onCreateNew()">+ Create Survey</button>
+  </div>
+
+  @if (store.surveys().length === 0) {
+    <div class="empty-state">
+      <p>No surveys available right now.</p>
+      <button class="create-btn" (click)="onCreateNew()">Be the first to create one!</button>
+    </div>
+  } @else {
+    <div class="survey-list">
+      @for (survey of store.surveys(); track survey.metadata.id) {
+        <app-survey-card 
+          [metadata]="survey.metadata"
+          (surveySelected)="onTakeSurvey($event)"
+          (editSelected)="onEditSurvey($event)"
+          (deleteSelected)="onDeleteSurvey($event)">
+        </app-survey-card>
+      }
+    </div>
+  }
+</div>

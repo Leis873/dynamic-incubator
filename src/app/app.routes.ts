@@ -26,7 +26,13 @@ export const routes: Routes = [
   // Main Routes
   { path: 'home', loadComponent: () => import('./main/home/home.component')
     .then((mod) => mod.HomeComponent), canActivate: [AuthGuard] },
-  { path: 'surveys', loadComponent: () => import('./surveys/survey-flow/survey-wrapper.component')
+  { path: 'surveys', loadComponent: () => import('./surveys/management/dashboard/dashboard.component')
+    .then((mod) => mod.DashboardComponent), canActivate: [AuthGuard] },
+  { path: 'surveys/create', loadComponent: () => import('./surveys/management/creator/creator.component')
+    .then((mod) => mod.CreatorComponent), canActivate: [AuthGuard] },
+  { path: 'surveys/edit/:id', loadComponent: () => import('./surveys/management/creator/creator.component')
+    .then((mod) => mod.CreatorComponent), canActivate: [AuthGuard] },
+  { path: 'surveys/take/:id', loadComponent: () => import('./surveys/survey-flow/survey-wrapper.component')
     .then((mod) => mod.SurveyWrapperComponent), canActivate: [AuthGuard] },
   { path: '', loadComponent: () => import('./first-time/landing/landing.component')
     .then((mod) => mod.LandingComponent), canActivate: [AuthGuard] },

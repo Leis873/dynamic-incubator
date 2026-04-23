@@ -1,51 +1,37 @@
 <section class="step-form-container" @fadeIn>
-  <header>
-    <h2>Reflecting on your UCSC experience</h2>
-    <p class="description">Please indicate your level of agreement with the following statements.</p>
-  </header>
+  <div class="form-grid">
+    <div class="form-group question-row">
+      <div class="question-number">5</div>
+      <div class="input-wrapper">
+        <label>Reflecting on <strong>your own</strong> UCSC experience, how strongly do you agree or disagree that the following improvements would have enhanced your own growth and experience?</label>
 
-  <div class="likert-matrix">
-    <div class="matrix-header">
-      <div class="header-empty"></div>
-      @for (opt of options; track opt.value) {
-        <div class="header-label">{{ opt.label }}</div>
-      }
-    </div>
+        <div class="likert-list">
+          @for (topic of topics(); track $index; let topicIndex = $index) {
+            <div class="likert-item">
+              <div class="likert-content">
+                <div class="likert-label">{{ topic }}</div>
+                <div class="likert-subtext">More specific information regarding {{ topic | lowercase }}.</div>
+              </div>
+              <div class="likert-scale">
+                <div class="scale-line"></div>
+                <div class="scale-options">
+                  @for (opt of options; track opt.value) {
+                    <label class="scale-cell">
+                      <input type="radio" [name]="'topic_' + topicIndex" [value]="opt.value" 
+                             [checked]="getAnswer(topicIndex) === opt.value" (change)="setAnswer(topicIndex, opt.value)">
+                      <div class="dot-wrapper">
+                        <span class="custom-dot"></span>
+                      </div>
+                      <span class="opt-label">{{ opt.label }}</span>
+                    </label>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
 
-    <!-- Question 1 -->
-    <div class="matrix-row">
-      <div class="row-label">Enhancement of Academic Support Services</div>
-      @for (opt of options; track opt.value) {
-        <label class="radio-cell">
-          <input type="radio" name="academicSupport" [value]="opt.value" 
-                 [ngModel]="academicSupport()" (ngModelChange)="academicSupport.set($event); onInputChanged()">
-          <span class="custom-radio"></span>
-        </label>
-      }
-    </div>
-
-    <!-- Question 2 -->
-    <div class="matrix-row">
-      <div class="row-label">Flexibility in Major Requirements</div>
-      @for (opt of options; track opt.value) {
-        <label class="radio-cell">
-          <input type="radio" name="majorFlex" [value]="opt.value" 
-                 [ngModel]="majorFlexibility()" (ngModelChange)="majorFlexibility.set($event); onInputChanged()">
-          <span class="custom-radio"></span>
-        </label>
-      }
-    </div>
-
-    <!-- Question 3 -->
-    <div class="matrix-row">
-      <div class="row-label">Integration of Industry Professionals in Education</div>
-      @for (opt of options; track opt.value) {
-        <label class="radio-cell">
-          <input type="radio" name="industryInt" [value]="opt.value" 
-                 [ngModel]="industryIntegration()" (ngModelChange)="industryIntegration.set($event); onInputChanged()">
-          <span class="custom-radio"></span>
-        </label>
-      }
+      </div>
     </div>
   </div>
 </section>

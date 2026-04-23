@@ -1,109 +1,117 @@
 @import '../step1-form/step1-form.component.scss';
 
-.likert-matrix {
-  width: 100%;
-  max-width: 800px;
-  margin: 0 auto;
+.likert-list {
   display: flex;
   flex-direction: column;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-  overflow: hidden;
+  gap: 3rem;
+  margin-top: 1rem;
+}
 
-  .matrix-header, .matrix-row {
-    display: grid;
-    grid-template-columns: 2fr repeat(5, 1fr);
-    min-height: 60px;
-    align-items: center;
-    border-bottom: 1px solid #eee;
-  }
+.likert-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 
-  .matrix-header {
-    background-color: #f5f5f5;
-    font-weight: 500;
-    font-size: 0.85rem;
-    color: #555;
-    text-align: center;
-    
-    .header-label {
-      padding: 0.5rem;
+  .likert-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    .likert-label {
+      font-weight: 700;
+      color: #333333;
+      font-size: 1rem;
+      text-decoration: underline;
+    }
+
+    .likert-subtext {
+      font-size: 0.9rem;
+      color: #757575;
     }
   }
 
-  .matrix-row {
-    &:last-child {
-      border-bottom: none;
-    }
-    
-    &:hover {
-      background-color: #fafafa;
+  .likert-scale {
+    position: relative;
+    padding: 0 1rem;
+
+    .scale-line {
+      position: absolute;
+      top: 10px; /* center of the 20px dot */
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: #E0E0E0;
+      z-index: 0;
     }
 
-    .row-label {
-      padding: 1rem;
-      font-weight: 500;
-      color: #333;
-    }
-
-    .radio-cell {
+    .scale-options {
       display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100%;
-      cursor: pointer;
+      justify-content: space-between;
       position: relative;
+      z-index: 1;
 
-      input[type="radio"] {
-        opacity: 0;
-        position: absolute;
-      }
+      .scale-cell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        width: 80px;
 
-      .custom-radio {
-        width: 20px;
-        height: 20px;
-        border: 2px solid #ccc;
-        border-radius: 50%;
-        display: inline-block;
-        position: relative;
-        transition: border-color 0.2s;
-      }
-
-      input[type="radio"]:checked + .custom-radio {
-        border-color: #5cb85c;
-        
-        &::after {
-          content: '';
+        input[type="radio"] {
+          opacity: 0;
           position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          width: 10px;
-          height: 10px;
-          background-color: #5cb85c;
+        }
+
+        .dot-wrapper {
+          width: 20px;
+          height: 20px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: white; /* to cut out the line behind */
           border-radius: 50%;
+        }
+
+        .custom-dot {
+          width: 20px;
+          height: 20px;
+          border-radius: 50%;
+          background: #E0E0E0;
+          transition: all 0.2s ease;
+        }
+
+        .opt-label {
+          font-size: 0.75rem;
+          color: #757575;
+          text-align: center;
+          line-height: 1.2;
+        }
+
+        input[type="radio"]:checked + .dot-wrapper .custom-dot {
+          border: 2px solid #79C26E;
+          background: radial-gradient(circle, white 30%, #79C26E 30%);
+          transform: scale(1.1);
+        }
+
+        input[type="radio"]:checked ~ .opt-label {
+          font-weight: 600;
+          color: #333333;
         }
       }
     }
   }
 }
 
-@media (max-width: 768px) {
-  .likert-matrix {
-    .matrix-header, .matrix-row {
-      display: flex;
-      flex-direction: column;
-    }
-    .matrix-header {
-      display: none; // Hide headers on mobile, usually needs a different mobile representation
-    }
-    .matrix-row {
-      padding: 1rem;
-      gap: 1rem;
+@media (max-width: 600px) {
+  .likert-item .likert-scale {
+    padding: 0;
+    
+    .scale-options .scale-cell {
+      width: 60px;
       
-      .radio-cell::after {
-        content: attr(data-label); // Need to add data labels to HTML for this mobile pattern to fully work
-        margin-left: 0.5rem;
+      .opt-label {
+        font-size: 0.65rem;
       }
     }
   }

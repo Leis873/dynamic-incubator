@@ -1,64 +1,86 @@
-<header class="survey-header">
-  <div class="brand">
-    <span class="icon">&#128200;</span>
-    <span class="brand-name">Dynamic Surveys</span>
-  </div>
-  <nav class="nav-links">
-    <a routerLink="/surveys" class="active">Surveys</a>
-    <div class="user-profile">
-      <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Profile" />
-      <button class="logout-btn" (click)="onLogout()">Log out</button>
-    </div>
-  </nav>
-</header>
+<app-navbar></app-navbar>
 
-<main class="survey-container">
-  @if (!isCompleted()) {
-    <div class="progress-section">
-      <!-- <app-survey-progress-dots [totalSteps]="5" [currentStep]="currentStep()"></app-survey-progress-dots> -->
-      <div class="dots-placeholder">
-        @for (item of [1,2,3,4,5]; track item) {
-          <span class="dot" [class.filled]="item <= currentStep()"></span>
-        }
+<div class="survey-container">
+  @if (store.loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Loading Survey...</p>
+    </div>
+  } @else if (!survey()) {
+    <div class="error">
+      <h2>Survey not found</h2>
+      <p>This survey may have been deleted or is no longer available.</p>
+      <a routerLink="/surveys" class="btn btn-primary">Return to Dashboard</a>
+    </div>
+  } @else if (isCompleted()) {
+    <div class="success">
+      <div class="illustration">
+        <div class="mock-svg">✓</div>
       </div>
+      <h2>Thanks for your response!</h2>
+      <p>You can come back to view and interact with others' responses anytime <a routerLink="/surveys">here</a>.</p>
+      <a routerLink="/surveys" class="btn btn-primary">Close</a>
     </div>
-  }
+  } @else {
+    <div class="survey-header">
+      <h2>UCSC Student Success Survey</h2>
+      <p class="survey-description">UCSC Student Success would like to understand how to better support your growth and experience. We'd love your participation and feedback!</p>
+      <p class="survey-note" style="color: #79C26E; font-size: 0.9rem; margin-top: 0.5rem; font-weight: 500;">Note: Your responses will be shared anonymously.</p>
+    </div>
 
-  <article class="step-card">
-    @if (isCompleted()) {
-      <app-step-success (returnHome)="store.reset()"></app-step-success>
-    } @else {
-      <!-- Dynamic Step Rendering -->
-      @switch (currentStep()) {
+    <div class="progress-dots">
+      @for (dot of [0,1,2,3,4]; track dot) {
+        <span class="dot" [class.active]="currentStepIndex() >= dot"></span>
+      }
+    </div>
+
+    <article class="step-card" [@routeAnimations]="currentStepIndex()">
+      @switch (currentStepIndex()) {
+        @case (0) {
+          <app-step1-form
+             [q3Prompt]="survey()!.q3Prompt"
+             [initialData]="answers()"
+             (updateForm)="updateAnswers($event)">
+          </app-step1-form>
+        }
         @case (1) {
-          <app-step1-form (updateForm)="store.updateResponse($event)"></app-step1-form>
+          <app-step2-feedback
+             [q4Prompt]="survey()!.q4Prompt"
+             [initialData]="answers()"
+             (updateForm)="updateAnswers($event)">
+          </app-step2-feedback>
         }
         @case (2) {
-          <app-step2-feedback (updateForm)="store.updateResponse($event)"></app-step2-feedback>
+          <app-step4-likert
+             [topics]="survey()!.topics"
+             [initialData]="answers()"
+             (updateForm)="updateAnswers($event)">
+          </app-step4-likert>
         }
         @case (3) {
-          <app-step3-ranking (updateForm)="store.updateResponse($event)"></app-step3-ranking>
+          <app-step3-ranking
+             [topics]="survey()!.topics"
+             [initialData]="answers()"
+             (updateForm)="updateAnswers($event)">
+          </app-step3-ranking>
         }
         @case (4) {
-          <app-step4-likert (updateForm)="store.updateResponse($event)"></app-step4-likert>
-        }
-        @case (5) {
-          <app-step5-review 
-            [response]="store.response()" 
-            [mockData]="mockData()"
-            (updateForm)="store.updateResponse($event)">
+          <app-step5-review
+             [topics]="survey()!.topics"
+             [topRankedTopic]="topRankedTopic()"
+             [bottomRankedTopic]="bottomRankedTopic()"
+             [initialData]="answers()"
+             (updateForm)="updateAnswers($event)">
           </app-step5-review>
         }
       }
+    </article>
 
-      <footer class="step-navigation">
-        @if (currentStep() > 1) {
-          <button class="secondary-btn prev-btn" (click)="onPrevious()">&lt; Previous</button>
-        } @else {
-          <div></div> <!-- Spacer -->
-        }
-        <button class="primary-btn next-btn" (click)="onNext()">Next &gt;</button>
-      </footer>
-    }
-  </article>
-</main>
+    <div class="wrapper-controls">
+      <button [disabled]="currentStepIndex() === 0" (click)="onPrevious()" class="btn btn-prev">&lt; Previous</button>
+      <button (click)="onNext()" class="btn btn-next">
+        {{ currentStepIndex() === 4 ? 'Submit' : 'Next &gt;' }}
+      </button>
+    </div>
+  }
+</div>

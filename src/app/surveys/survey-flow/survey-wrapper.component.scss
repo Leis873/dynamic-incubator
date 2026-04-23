@@ -1,169 +1,205 @@
-
-$primary-green: #5cb85c;
-$light-bg: #fafafa;
-$border-color: #e0e0e0;
-$text-dark: #333;
-$text-light: #666;
-
-:host {
-  display: block;
-  min-height: 100vh;
-  background-color: $light-bg;
-  font-family: 'Inter', sans-serif;
-}
-
-.survey-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
-  background: white;
-  border-bottom: 3px solid rgba($primary-green, 0.2);
-  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: darken($primary-green, 15%);
-    font-weight: 600;
-    font-size: 1.1rem;
-    
-    .icon { font-size: 1.5rem; }
-  }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    font-weight: 500;
-
-    a {
-      color: $text-dark;
-      text-decoration: none;
-      &.active {
-        color: darken($primary-green, 15%);
-      }
-    }
-
-    .user-profile {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      
-      img {
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-      }
-      
-      .logout-btn {
-        background: none;
-        border: none;
-        color: $text-light;
-        cursor: pointer;
-        font-weight: 500;
-        &:hover { color: $text-dark; }
-      }
-    }
-  }
-}
+$primary-green: #79C26E;
+$primary-green-hover: #6BAE5F;
+$card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+$border-color: #E0E0E0;
 
 .survey-container {
-  max-width: 900px;
+  max-width: 800px;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 3rem 1rem;
 
-  .progress-section {
-    display: flex;
-    justify-content: center;
+  .survey-header {
+    text-align: center;
     margin-bottom: 2rem;
 
-    .dots-placeholder {
-      display: flex;
-      gap: 0.5rem;
-      
-      .dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background-color: #dcdcdc;
-        
-        &.filled {
-          background-color: $primary-green;
-        }
+    h2 {
+      margin: 0 0 0.5rem;
+      color: #333333;
+      font-size: 1.8rem;
+    }
+
+    .survey-description {
+      color: #757575;
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+  }
+
+  .progress-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 2rem;
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #E0E0E0;
+      transition: background 0.3s ease;
+
+      &.active {
+        background: $primary-green;
       }
     }
   }
 
   .step-card {
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-    padding: 3rem;
-    min-height: 400px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: $card-shadow;
+    min-height: 300px;
+  }
+
+  .wrapper-controls {
     display: flex;
-    flex-direction: column;
-    border: 3px solid #2196F3; /* Adding the blue accent border from mockups */
-    
-    .step-navigation {
-      margin-top: auto;
-      padding-top: 3rem;
-      display: flex;
-      justify-content: space-between;
-      
-      button {
-        padding: 0.75rem 1.5rem;
-        border-radius: 20px;
-        font-weight: 500;
-        font-size: 1rem;
-        cursor: pointer;
-        transition: transform 0.2s, box-shadow 0.2s;
-        
-        &:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    justify-content: space-between;
+    margin-top: 2rem;
+
+    .btn {
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.1s ease;
+
+      &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      &:active:not(:disabled) {
+        transform: scale(0.97);
+      }
+
+      &.btn-prev {
+        background: $primary-green;
+        color: white;
+
+        &:hover:not(:disabled) {
+          background: $primary-green-hover;
         }
-        
-        &.primary-btn {
-          background-color: $primary-green;
-          color: white;
-          border: none;
-        }
-        
-        &.secondary-btn {
-          background-color: transparent;
-          color: white;
-          background-color: rgba($primary-green, 0.8);
-          border: none;
+      }
+
+      &.btn-next {
+        background: $primary-green;
+        color: white;
+
+        &:hover:not(:disabled) {
+          background: $primary-green-hover;
         }
       }
     }
+  }
 
-    .success-screen {
-      text-align: center;
-      margin: auto;
+  /* Completion state */
+  .success {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 4rem 2rem;
+    box-shadow: $card-shadow;
+    border: 3px solid #3182CE;
+    text-align: center;
+    
+    .illustration {
+      margin: 0 auto 2rem;
+      display: flex;
+      justify-content: center;
+      .mock-svg {
+        width: 150px;
+        height: 150px;
+        background: #eef7ee; /* light pistachio outline */
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #79C26E;
+        font-size: 3rem;
+      }
+    }
+
+    h2 {
+      color: #333333;
+      margin-bottom: 0.5rem;
+      font-size: 1.8rem;
+    }
+
+    p {
+      color: #757575;
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
       
-      h2 {
-        color: $text-dark;
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
+      a {
+        color: $primary-green;
+        text-decoration: underline;
+        font-weight: 500;
       }
-      p {
-        color: $text-light;
-        margin-bottom: 2rem;
-        a { color: $primary-green; }
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.75rem 3rem;
+      border-radius: 50px;
+      background: $primary-green;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s ease;
+
+      &:hover {
+        background: $primary-green-hover;
       }
+    }
+  }
+
+  .loading, .error {
+    text-align: center;
+    padding: 4rem 2rem;
+
+    h2 {
+      color: #333333;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      color: #757575;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  .loading {
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid #eee;
+      border-top-color: $primary-green;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 1rem;
     }
   }
 }
 
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
 @media (max-width: 600px) {
-  .survey-header {
-    flex-direction: column;
-    gap: 1rem;
-  }
-  .survey-container .step-card {
-    padding: 1.5rem;
+  .survey-container {
+    padding: 1rem 0.75rem;
+
+    .step-card, .success {
+      padding: 1.5rem 1rem;
+    }
+
+    .wrapper-controls .btn {
+      padding: 0.6rem 1.2rem;
+      font-size: 0.95rem;
+    }
   }
 }

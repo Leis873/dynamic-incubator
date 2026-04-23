@@ -1,9 +1,13 @@
-import { Component, ChangeDetectionStrategy, output, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, output, input, signal, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DragDropModule, CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { Step3Animations } from './step3-ranking.animations';
-import { SurveyResponse } from '../../../../core/store/survey/survey.model';
 
+/**
+ * Dumb child component rendering the drag-and-drop ranking step.
+ * Receives the creator-defined topics list and renders a sortable list
+ * where respondents rank items by priority.
+ */
 @Component({
   selector: 'app-step3-ranking',
   standalone: true,
@@ -15,31 +19,45 @@ import { SurveyResponse } from '../../../../core/store/survey/survey.model';
 })
 export class Step3RankingComponent {
   // --------------- INPUTS AND OUTPUTS ------------------
-  public readonly updateForm = output<Partial<SurveyResponse>>();
+
+  /** Dynamic topics defined by the survey creator, used as ranking items */
+  public readonly topics = input<string[]>([]);
+
+  /** Emits the current ranking order to the parent wrapper */
+  public readonly updateForm = output<Record<string, string[]>>();
 
   // --------------- LOCAL UI STATE ----------------------
-  public readonly rankings = signal<string[]>([
-    'Enhanced Academic Support',
-    'Curriculum Flexibility',
-    'Industry Engagement and Practical Learning',
-    'Scheduling Flexibility',
-    'Student Feedback Mechanism',
-    'Resource Promotion and Awareness',
-    'Career Preparation and Networking',
-    'Alleviating the Housing Crisis',
-  ]);
+
+  /** Local mutable copy of topics for drag-and-drop reordering */
+  public readonly rankings = signal<string[]>([]);
 
   // --------------- COMPUTED DATA -----------------------
 
   // --------------- EVENT HANDLING ----------------------
+
+  /** Optional initial data to restore previous step state */
+  public readonly initialData = input<Partial<{ step3_ranking: string[] }>>();
+
+  /** Initializes rankings from initial data or topics input on first load */
+  constructor() {
+    effect(() => {
+      const stored = this.initialData();
+      if (stored && stored.step3_ranking && stored.step3_ranking.length > 0) {
+        if (this.rankings().length === 0) {
+           this.rankings.set([...stored.step3_ranking]);
+        }
+      } else if (this.rankings().length === 0 && this.topics().length > 0) {
+        this.rankings.set([...this.topics()]);
+      }
+    }, { allowSignalWrites: true });
+  }
+
+  /** Handles CDK drag-drop events to reorder the ranking list */
   drop(event: CdkDragDrop<string[]>): void {
     const currentArray = [...this.rankings()];
     moveItemInArray(currentArray, event.previousIndex, event.currentIndex);
     this.rankings.set(currentArray);
-
-    this.updateForm.emit({
-      step3_ranking: currentArray,
-    });
+    this.updateForm.emit({ step3_ranking: currentArray });
   }
 
   // --------------- OTHER -------------------------------

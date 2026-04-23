@@ -1,60 +1,87 @@
 @import '../step1-form/step1-form.component.scss';
 
 .ranking-list {
-  max-width: 600px;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  width: 100%;
 }
 
 .ranking-item {
   display: flex;
   align-items: center;
   padding: 1rem;
-  background: white;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-  transition: box-shadow 0.2s, transform 0.2s;
+  background: #FFFFFF;
+  border: 1px solid #E0E0E0;
+  border-radius: 4px;
   cursor: grab;
+  transition: box-shadow 0.2s, transform 0.2s, background-color 0.2s;
+
+  &:hover {
+    background-color: #F8F9FA;
+  }
 
   &:active {
     cursor: grabbing;
   }
 
+  .rank-number {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #79C26E;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
   .drag-handle {
-    color: #999;
-    margin-right: 1rem;
-    font-size: 1.2rem;
+    margin: 0 1rem;
     cursor: grab;
     user-select: none;
-    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .dots-icon {
+      width: 8px;
+      height: 14px;
+      background-image: radial-gradient(circle, #A0AEC0 1px, transparent 1px);
+      background-size: 4px 4px;
+    }
+
     &:active {
       cursor: grabbing;
     }
   }
 
-  .rank-number {
-    font-weight: bold;
-    color: #5cb85c;
-    font-size: 1.2rem;
-    width: 30px;
+  .rank-content {
     display: flex;
-    justify-content: center;
-    margin-right: 1rem;
-  }
+    flex-direction: column;
+    gap: 0.25rem;
 
-  .rank-label {
-    flex: 1;
-    font-weight: 500;
-    color: #444;
+    .rank-label {
+      font-weight: 500;
+      color: #333333;
+      font-size: 0.95rem;
+    }
+    
+    .rank-subtext {
+      font-size: 0.85rem;
+      color: #757575;
+    }
   }
   
   &.cdk-drag-preview {
     box-sizing: border-box;
-    border-radius: 8px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    border-radius: 4px;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.15);
+    border: 1px solid #79C26E;
+    background: #FFFFFF;
   }
 
   &.cdk-drag-placeholder {

@@ -1,30 +1,79 @@
 <section class="step-form-container" @fadeIn>
-  <header>
-    <h2>Review & Comparison</h2>
-    <p class="description">Compare your feedback with the student average and share your final thoughts.</p>
-  </header>
+  <div class="form-grid">
+    <div class="form-group question-row">
+      <div class="question-number">6</div>
+      <div class="input-wrapper">
+        <label>Below, we've listed areas for improvement that you ranked really high or low, but in ways that differed from others. Can you share of your experiences or contexts to help others understand the reasons behind your rankings?</label>
 
-  <div class="metrics-grid">
-    <div class="metric-card">
-      <h3>Priority Discordance</h3>
-      <div class="comparison">
-        <p><strong>You Ranked #1:</strong> <br/>{{ myTopRank() }}</p>
-        <p><strong>Others Said #1:</strong> <br/>{{ averageTopRank() }}</p>
-      </div>
-      <div class="input-wrapper">
-        <label for="rankDiscrep">Why do you think these rank differently?</label>
-        <textarea id="rankDiscrep" name="rankDiscrep" [ngModel]="rankDiscrepancy()" (ngModelChange)="rankDiscrepancy.set($event); onInputChanged()" rows="3"></textarea>
-      </div>
-    </div>
-    
-    <div class="metric-card">
-      <h3>Area of High Agreement</h3>
-      <div class="comparison">
-        <p>Both you and 80% of students agreed strongly about <strong>Lack of Core Flexibility</strong>.</p>
-      </div>
-      <div class="input-wrapper">
-        <label for="rankAgreem">Do you have thoughts on resolving this?</label>
-        <textarea id="rankAgreem" name="rankAgreement" [ngModel]="rankAgreement()" (ngModelChange)="rankAgreement.set($event); onInputChanged()" rows="3"></textarea>
+        <form (submit)="$event.preventDefault()" class="feedback-grid">
+          
+          <!-- Section 1 (Rank Comparison) -->
+          <div class="feedback-block rank-block">
+            <p class="instruction-text">You ranked this #1, but others ranked it between #4-#5 on average. Can you explain why you feel this should be prioritized?</p>
+            
+            <div class="rank-item-box">
+              <div class="rank-number">1</div>
+              <div class="rank-text">
+                <strong>{{ topRankedTopic() }}</strong>
+              </div>
+            </div>
+            
+            <textarea name="rankDiscrepancy" [ngModel]="rankDiscrepancy()" (ngModelChange)="rankDiscrepancy.set($event); onInputChanged()" rows="4" placeholder="Your comment"></textarea>
+          </div>
+
+          <!-- Section 2 (Agreement Distribution) -->
+          <div class="feedback-block agreement-block">
+            <div class="agreement-headers">
+              <h4 class="left-header">You strongly disagreed with...</h4>
+              <h4 class="right-header">Others said...</h4>
+            </div>
+            
+            <div class="agreement-content">
+              <div class="left-text">{{ bottomRankedTopic() }}</div>
+              
+              <div class="right-chart">
+                <div class="stacked-bar">
+                  <div class="bar-segment" style="width: 10%; background: #FF8A80;">10%</div>
+                  <div class="bar-segment" style="width: 10%; background: #FFB74D;">10%</div>
+                  <div class="bar-segment" style="width: 30%; background: #FFF176; color: #333;">30%</div>
+                  <div class="bar-segment" style="width: 20%; background: #DCE775; color: #333;">20%</div>
+                  <div class="bar-segment" style="width: 30%; background: #8BC34A;">30%</div>
+                </div>
+                <div class="chart-caption">50% somewhat agreed or strongly agreed</div>
+              </div>
+            </div>
+            
+            <textarea name="likertDiscrepancy" [ngModel]="likertDiscrepancy()" (ngModelChange)="likertDiscrepancy.set($event); onInputChanged()" rows="3" placeholder="Tell us more about your experience..."></textarea>
+          </div>
+
+          <!-- Section 3 (Histogram) -->
+          <div class="feedback-block histogram-block">
+            <p class="instruction-text">You ranked the following as... <strong>1 {{ topRankedTopic() }}</strong></p>
+            <p class="instruction-text sub-instruction">Others ranked it as...</p>
+            
+            <div class="mock-histogram">
+              <div class="histo-y-axis">
+                <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+              </div>
+              <div class="histo-bars">
+                <div class="histo-bar" style="width: 12%;"></div>
+                <div class="histo-bar" style="width: 8%;"></div>
+                <div class="histo-bar" style="width: 18%;"></div>
+                <div class="histo-bar" style="width: 45%;"></div>
+                <div class="histo-bar" style="width: 70%;"></div>
+                <div class="histo-bar" style="width: 30%;"></div>
+                <div class="histo-bar" style="width: 15%;"></div>
+                <div class="histo-bar active-rank" style="width: 5%;">
+                  <div class="you-are-here">
+                    <div class="pointer-triangle"></div>
+                    <strong>You are here!</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </form>
       </div>
     </div>
   </div>
